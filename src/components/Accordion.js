@@ -13,19 +13,23 @@ function Accordion({ items }) {
       </span>
     );
 
-    const handleclick = () => {
-      SetExpandedIndex(index);
-      if (expandedIndex === index) {
-        SetExpandedIndex(-1);
-      }
-      console.log(index);
+    const handleclick = (index) => {
+      SetExpandedIndex((currentExpandedIndex) => {
+        if (currentExpandedIndex === index) {
+          return -1;
+        } else {
+          return index;
+        }
+      });
+
+      console.log(expandedIndex);
     };
 
     return (
       <div key={item.id}>
         <div
           className="flex justify-between p-3 bg-gray-50 border-b items-center cursor-pointer"
-          onClick={handleclick}
+          onClick={() => handleclick(index)}
         >
           {item.label}
 
